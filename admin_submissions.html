@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Form Submissions - PAF-IAST Admin</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .header h1 {
+            color: #004080;
+            font-size: 2rem;
+        }
+
+        .header-stats {
+            display: flex;
+            gap: 30px;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #28a745;
+        }
+
+        .stat-label {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .controls {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: #004080;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #28a745;
+            transform: translateY(-2px);
+        }
+
+        .btn-danger {
+            background: #dc3545;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #c82333;
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #5a6268;
+        }
+
+        .submissions-container {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .submission-card {
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .submission-card:hover {
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+            border-color: #004080;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #f0f0f0;
+            padding-bottom: 15px;
+        }
+
+        .card-title {
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: #004080;
+        }
+
+        .card-meta {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .badge-subject {
+            background: #e6f0fa;
+            color: #004080;
+        }
+
+        .badge-status {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .card-content {
+            margin: 15px 0;
+        }
+
+        .info-row {
+            display: flex;
+            margin-bottom: 10px;
+        }
+
+        .info-label {
+            font-weight: 600;
+            color: #333;
+            min-width: 120px;
+        }
+
+        .info-value {
+            color: #666;
+            word-break: break-word;
+        }
+
+        .message-box {
+            background: #f5f5f5;
+            padding: 15px;
+            border-left: 4px solid #004080;
+            border-radius: 4px;
+            margin-top: 15px;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .empty-state i {
+            font-size: 4rem;
+            color: #ccc;
+            margin-bottom: 20px;
+        }
+
+        .empty-state h3 {
+            color: #666;
+            margin-bottom: 10px;
+        }
+
+        .page-footer {
+            margin-top: 30px;
+            text-align: center;
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .card-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .header-stats {
+                justify-content: center;
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <div>
+                <h1>📧 Contact Form Submissions</h1>
+                <p style="color: #666; margin-top: 5px;">PAF-IAST Website</p>
+            </div>
+            <div class="header-stats">
+                <div class="stat">
+                    <div class="stat-number" id="total-count">0</div>
+                    <div class="stat-label">Total Submissions</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number" id="today-count">0</div>
+                    <div class="stat-label">Today</div>
+                </div>
+            </div>
+            <div class="controls">
+                <button class="btn-primary" id="refresh-btn" onclick="loadSubmissions()">
+                    <i class="fas fa-sync-alt"></i> Refresh
+                </button>
+                <button class="btn-secondary" id="export-btn" onclick="exportToCSV()">
+                    <i class="fas fa-download"></i> Export CSV
+                </button>
+                <button class="btn-danger" id="clear-btn" onclick="clearAllSubmissions()">
+                    <i class="fas fa-trash"></i> Clear All
+                </button>
+            </div>
+        </div>
+
+        <div class="submissions-container" id="submissions-list">
+            <!-- Submissions will be loaded here -->
+        </div>
+
+        <div class="page-footer">
+            <p>💡 Tip: Submissions are stored in your browser's localStorage. They persist across sessions.</p>
+            <p style="margin-top: 10px; font-size: 0.85rem;">Last updated: <span id="last-updated">-</span></p>
+        </div>
+    </div>
+
+    <script>
+        // Load submissions on page load
+        document.addEventListener('DOMContentLoaded', loadSubmissions);
+
+        function loadSubmissions() {
+            const submissions = JSON.parse(localStorage.getItem('paf_iast_contacts')) || [];
+            const listContainer = document.getElementById('submissions-list');
+
+            // Update counts
+            document.getElementById('total-count').textContent = submissions.length;
+            document.getElementById('today-count').textContent = getTodayCount(submissions);
+            document.getElementById('last-updated').textContent = new Date().toLocaleString();
+
+            if (submissions.length === 0) {
+                listContainer.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-inbox"></i>
+                        <h3>No submissions yet</h3>
+                        <p>Submissions will appear here when users fill out the contact form on your website.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            // Display submissions (newest first)
+            listContainer.innerHTML = submissions.reverse().map((submission, index) => `
+                <div class="submission-card">
+                    <div class="card-header">
+                        <div class="card-title">#${submissions.length - index} - ${submission.from_name}</div>
+                        <div class="card-meta">
+                            <span class="badge badge-subject">${getSubjectLabel(submission.subject)}</span>
+                            <span class="badge badge-status">✓ ${submission.status}</span>
+                            <span style="color: #999;">${formatDate(submission.timestamp)}</span>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <div class="info-row">
+                            <span class="info-label">📧 Email:</span>
+                            <span class="info-value"><a href="mailto:${submission.from_email}">${submission.from_email}</a></span>
+                        </div>
+                        ${submission.phone && submission.phone !== 'Not provided' ? `
+                            <div class="info-row">
+                                <span class="info-label">📱 Phone:</span>
+                                <span class="info-value"><a href="tel:${submission.phone}">${submission.phone}</a></span>
+                            </div>
+                        ` : ''}
+                        <div class="message-box">
+                            <strong>Message:</strong><br>
+                            <p style="margin-top: 10px; white-space: pre-wrap;">${escapeHtml(submission.message)}</p>
+                        </div>
+                        <div style="margin-top: 15px; font-size: 0.85rem; color: #999;">
+                            ID: ${submission.id}
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function getTodayCount(submissions) {
+            const today = new Date().toLocaleDateString();
+            return submissions.filter(s => {
+                return new Date(s.timestamp).toLocaleDateString() === today;
+            }).length;
+        }
+
+        function getSubjectLabel(subject) {
+            const labels = {
+                'admission': '🎓 Admission',
+                'program': '📚 Program Info',
+                'faculty': '👨‍🏫 Faculty',
+                'campus': '🏫 Campus Tour',
+                'scholarship': '💰 Scholarship',
+                'other': '📝 Other'
+            };
+            return labels[subject] || subject;
+        }
+
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            return date.toLocaleString('en-US', {
+                year: 'numeric',
+                month: 'short',
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        function exportToCSV() {
+            const submissions = JSON.parse(localStorage.getItem('paf_iast_contacts')) || [];
+
+            if (submissions.length === 0) {
+                alert('No submissions to export!');
+                return;
+            }
+
+            let csv = 'ID,Name,Email,Phone,Subject,Message,Timestamp,Status\n';
+
+            submissions.forEach(sub => {
+                const row = [
+                    sub.id,
+                    `"${sub.from_name}"`,
+                    sub.from_email,
+                    sub.phone || 'N/A',
+                    sub.subject,
+                    `"${sub.message.replace(/"/g, '""')}"`,
+                    sub.timestamp,
+                    sub.status
+                ].join(',');
+                csv += row + '\n';
+            });
+
+            // Create download link
+            const element = document.createElement('a');
+            element.setAttribute('href', 'data:text/csv;charset=utf-8,' + encodeURIComponent(csv));
+            element.setAttribute('download', `paf-iast-submissions-${new Date().toISOString().split('T')[0]}.csv`);
+            document.body.appendChild(element);
+            element.click();
+            document.body.removeChild(element);
+        }
+
+        function clearAllSubmissions() {
+            if (confirm('⚠️ Are you sure you want to DELETE all submissions? This cannot be undone!')) {
+                if (confirm('Double-check: This will permanently delete all submissions. Continue?')) {
+                    localStorage.removeItem('paf_iast_contacts');
+                    loadSubmissions();
+                    alert('All submissions cleared!');
+                }
+            }
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,50 @@
+<!-- Contact Form Setup Verification -->
+
+To verify the contact form is working correctly, follow these steps:
+
+1. **Open index.html in your browser**
+   - Right-click on index.html
+   - Select "Open with" → Choose your browser
+   - Or drag and drop into browser
+
+2. **Test the Contact Form:**
+   - Click the "Contact" button in the navigation bar
+   - A modal should pop up with the contact form
+   - Try to submit without filling form (should show validation errors)
+   - Fill in all required fields with valid data
+   - Click "Send Message"
+   - Should show success message
+
+3. **Expected to see:**
+   ✓ Modal opens when clicking Contact button
+   ✓ Form has these fields:
+      - Full Name (required)
+      - Email Address (required)
+      - Phone Number (optional)
+      - Subject dropdown (required)
+      - Message textarea (required)
+   ✓ Red error boxes appear for invalid fields
+   ✓ "Sending..." button state while processing
+   ✓ Success/Error message appears
+
+4. **Before Email Works:**
+   - You MUST complete EmailJS setup (see CONTACT_FORM_SETUP.md)
+   - Update these 3 values in script.js:
+      * EMAILJS_SERVICE_ID
+      * EMAILJS_PUBLIC_KEY
+      * recipient email address
+
+5. **Data Storage (works without EmailJS setup):**
+   - Open browser console: Press F12
+   - Go to Console tab
+   - Type: PAF_IAST_Contacts.getAll()
+   - Press Enter
+   - You'll see all saved contacts
+
+6. **Troubleshooting:**
+   - Check browser console (F12) for JavaScript errors
+   - Look in red error boxes for validation messages
+   - If email not sending, check EmailJS setup is complete
+   - Clear browser cache with Ctrl+Shift+Delete if needed
+
+The form is fully functional - it just needs EmailJS credentials to send actual emails to your inbox!
